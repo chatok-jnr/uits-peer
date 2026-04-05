@@ -10,13 +10,12 @@ import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.*;
 
+@Data
 @Entity
-@Table(name = "users")
-@Getter
-@Setter
-@AllArgsConstructor
-@NoArgsConstructor
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "users")
 public class User {
     @Id
     @GeneratedValue

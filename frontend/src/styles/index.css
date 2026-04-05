@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties (Theme Tokens) ──────────── */
+:root {
+  --color-primary:       #3358f4;
+  --color-primary-dark:  #2340d6;
+  --color-accent:        #f59b00;
+  --color-bg:            #f8f8f8;
+  --color-surface:       #ffffff;
+  --color-border:        #e4e4e4;
+  --color-text-base:     #242424;
+  --color-text-muted:    #737373;
+  --color-text-faint:    #a0a0a0;
+}
+
+/* ── Base Resets ────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply bg-ink-50 text-ink-800 font-body;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  a {
+    @apply transition-colors duration-150;
+  }
+}
+
+/* ── Utility Layer Extras ────────────────────────────── */
+@layer utilities {
+  .text-balance   { text-wrap: balance; }
+  .border-hairline { border-width: 0.5px; }
+}
