@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,jsx,ts,tsx}",
@@ -40,6 +41,27 @@ export default {
           DEFAULT: '#f59b00',
           light:   '#fec944',
           dark:    '#c27a00',
+        },
+        // ── Premium Dark Surfaces ─────────────────────
+        dark: {
+          base: '#0a0a0b',
+          elevated: '#111113',
+          surface: '#17171c',
+          overlay: '#1f2028',
+          code: '#13131a',
+        },
+        // ── Dark Mode Text Tones ─────────────────────
+        text: {
+          primary: '#f0eff2',
+          secondary: '#a09fb0',
+          muted: '#6b6a7a',
+          disabled: '#4d4c58',
+        },
+        // ── Brand Adapted For Dark Context ───────────
+        brandDark: {
+          DEFAULT: '#7c6af5',
+          dim: '#7c6af526',
+          border: '#7c6af533',
         },
       },
       fontFamily: {

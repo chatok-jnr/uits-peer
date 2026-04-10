@@ -30,7 +30,7 @@ function GoogleIcon() {
 function InputField({ id, label, type = 'text', value, onChange, placeholder, autoComplete }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-ink-700">
+      <label htmlFor={id} className="text-sm font-medium text-ink-700 dark:text-text-secondary">
         {label}
       </label>
       <input
@@ -40,20 +40,21 @@ function InputField({ id, label, type = 'text', value, onChange, placeholder, au
         onChange={onChange}
         placeholder={placeholder}
         autoComplete={autoComplete}
-        className="w-full px-3.5 py-2.5 rounded-lg border border-ink-300 bg-white text-sm text-ink-800 placeholder-ink-400
-                   focus:outline-none focus:ring-2 focus:ring-brand-300 focus:border-brand-400 transition-colors"
+        className="w-full px-3.5 py-2.5 rounded-lg border border-ink-300 dark:border-white/20 bg-white dark:bg-dark-surface text-sm text-ink-800 dark:text-text-primary placeholder-ink-400 dark:placeholder:text-text-muted
+             focus:outline-none focus:ring-2 focus:ring-brand-300 dark:focus:ring-brandDark/50 focus:border-brand-400 dark:focus:border-brandDark transition-colors"
       />
     </div>
   )
 }
 
 export default function Signin() {
-  const { login } = useAuth()
+  const { login, beginGoogleOAuth } = useAuth()
   const navigate = useNavigate()
 
   const [form, setForm] = useState({ email: '', password: '' })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [googleLoading, setGoogleLoading] = useState(false)
 
   const set = (field) => (e) => {
     setForm(f => ({ ...f, [field]: e.target.value }))
@@ -75,26 +76,31 @@ export default function Signin() {
     }, 600)
   }
 
-  // Simulated Google login
-  const handleGoogleSignin = () => {
-    login()
-    navigate('/')
+  const handleGoogleSignin = async () => {
+    setGoogleLoading(true)
+
+    try {
+      await beginGoogleOAuth()
+    } catch (oauthError) {
+      setError(oauthError.message || 'Unable to start Google sign-in.')
+      setGoogleLoading(false)
+    }
   }
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-ink-50 flex items-center justify-center px-4 py-12">
+    <div className="min-h-[calc(100vh-4rem)] bg-ink-50 dark:bg-dark-base flex items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
 
         {/* Card */}
-        <div className="bg-white border border-ink-200 rounded-2xl shadow-sm px-8 py-10">
+        <div className="bg-white dark:bg-dark-elevated border border-ink-200 dark:border-white/10 rounded-2xl shadow-sm px-8 py-10">
 
           {/* Brand mark */}
           <div className="flex flex-col items-center mb-8">
             <span className="w-11 h-11 rounded-xl bg-brand-500 flex items-center justify-center text-white font-display font-bold text-base mb-4 select-none">
               UP
             </span>
-            <h1 className="font-display text-2xl text-ink-900">Welcome Back</h1>
-            <p className="text-sm text-ink-500 mt-1.5">
+            <h1 className="font-display text-2xl text-ink-900 dark:text-text-primary">Welcome Back</h1>
+            <p className="text-sm text-ink-500 dark:text-text-secondary mt-1.5">
               Sign in to your UITS Peer account.
             </p>
           </div>
@@ -102,17 +108,18 @@ export default function Signin() {
           {/* Google button */}
           <button
             onClick={handleGoogleSignin}
-            className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-ink-300 rounded-lg bg-white text-ink-700 text-sm font-medium hover:bg-ink-50 hover:border-ink-400 transition-colors"
+            disabled={googleLoading}
+            className="w-full flex items-center justify-center gap-3 px-4 py-3 border border-ink-300 dark:border-white/20 rounded-lg bg-white dark:bg-dark-surface text-ink-700 dark:text-text-secondary text-sm font-medium hover:bg-ink-50 dark:hover:bg-white/5 hover:border-ink-400 dark:hover:border-white/35 transition-colors"
           >
             <GoogleIcon />
-            Continue with Google
+            {googleLoading ? 'Redirecting to Google…' : 'Continue with Google'}
           </button>
 
           {/* OR divider */}
           <div className="flex items-center gap-3 my-6">
-            <div className="flex-1 h-px bg-ink-200" />
-            <span className="text-xs text-ink-400 uppercase tracking-wider">or</span>
-            <div className="flex-1 h-px bg-ink-200" />
+            <div className="flex-1 h-px bg-ink-200 dark:bg-white/15" />
+            <span className="text-xs text-ink-400 dark:text-text-muted uppercase tracking-wider">or</span>
+            <div className="flex-1 h-px bg-ink-200 dark:bg-white/15" />
           </div>
 
           {/* Email / Password form */}
@@ -138,7 +145,7 @@ export default function Signin() {
 
             {/* Inline error */}
             {error && (
-              <p className="text-xs text-rose-500 bg-rose-50 border border-rose-100 rounded-md px-3 py-2">
+              <p className="text-xs text-rose-500 dark:text-rose-300 bg-rose-50 dark:bg-rose-500/10 border border-rose-100 dark:border-rose-400/30 rounded-md px-3 py-2">
                 {error}
               </p>
             )}
@@ -165,7 +172,7 @@ export default function Signin() {
         </div>
 
         {/* Footer link */}
-        <p className="text-center text-sm text-ink-500 mt-6">
+        <p className="text-center text-sm text-ink-500 dark:text-text-secondary mt-6">
           Don't have an account?{' '}
           <Link to="/signup" className="text-brand-500 font-medium hover:text-brand-700 transition-colors">
             Sign Up

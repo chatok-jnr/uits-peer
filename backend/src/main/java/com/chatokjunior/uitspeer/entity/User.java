@@ -5,6 +5,8 @@ import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.annotations.UuidGenerator;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
@@ -25,9 +27,6 @@ public class User {
     @Column(name = "full_name", nullable = false, length = 50)
     private String fullName;
 
-    @Column(name = "username", nullable = false, unique = true, length = 50)
-    private String username;
-
     @Column(name = "date_of_birth", nullable = false)
     private LocalDate dateOfBirth;
 
@@ -47,6 +46,9 @@ public class User {
     @Column(name = "password", length = 255)
     private String password;
 
+    @Enumerated(EnumType.STRING)
+    private UserRole role = UserRole.USER;
+
     @Column(name = "is_verified")
     private boolean isVerified = false;
 
@@ -60,4 +62,8 @@ public class User {
     @UpdateTimestamp
     @Column(name = "updated_at")
     private OffsetDateTime updatedAt = OffsetDateTime.now();
-}
+
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority("ROLE_" + role.name()));
+    }
+ }

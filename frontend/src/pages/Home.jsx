@@ -16,22 +16,22 @@ export default function Home() {
   const recent   = BLOG_POSTS.filter(p => !p.featured)
 
   return (
-    <div className="bg-ink-50">
+    <div className="bg-ink-50 dark:bg-dark-base">
 
       {/* ── Hero ──────────────────────────────────────── */}
-      <section className="bg-white border-b border-ink-200">
+      <section className="bg-white dark:bg-dark-elevated border-b border-ink-200 dark:border-white/10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
 
           {/* Text */}
           <div>
-            <span className="inline-block text-xs font-semibold uppercase tracking-widest text-brand-500 bg-brand-50 px-3 py-1 rounded-full mb-5">
+            <span className="inline-block text-xs font-semibold uppercase tracking-widest text-brand-500 dark:text-brandDark bg-brand-50 dark:bg-brandDark-dim px-3 py-1 rounded-full mb-5">
               Student Blog Platform
             </span>
-            <h1 className="font-display text-4xl md:text-5xl text-ink-950 leading-tight text-balance mb-5">
+            <h1 className="font-display text-4xl md:text-5xl text-ink-950 dark:text-text-primary leading-tight text-balance mb-5">
               Where UITS Students{' '}
               <em className="not-italic text-brand-500">Share & Grow</em>
             </h1>
-            <p className="text-ink-500 text-lg leading-relaxed mb-8 max-w-lg">
+            <p className="text-ink-500 dark:text-text-secondary text-lg leading-relaxed mb-8 max-w-lg">
               UITS Peer is a community-driven blog where students write about
               technology, study tips, career insights, and everything in between.
             </p>
@@ -51,7 +51,7 @@ export default function Home() {
                   </Link>
                   <Link
                     to="/blogs"
-                    className="px-6 py-3 border border-ink-300 text-ink-700 rounded-lg font-medium text-sm hover:border-ink-400 transition-colors"
+                    className="px-6 py-3 border border-ink-300 dark:border-white/20 text-ink-700 dark:text-text-secondary rounded-lg font-medium text-sm hover:border-ink-400 dark:hover:border-white/35 transition-colors"
                   >
                     Browse Blogs
                   </Link>
@@ -65,10 +65,10 @@ export default function Home() {
             {STATS.map(({ value, label }) => (
               <div
                 key={label}
-                className="bg-ink-50 border border-ink-200 rounded-2xl p-6 text-center"
+                className="bg-ink-50 dark:bg-dark-surface border border-ink-200 dark:border-white/10 rounded-2xl p-6 text-center"
               >
                 <p className="font-display text-3xl font-bold text-brand-500">{value}</p>
-                <p className="text-xs text-ink-500 mt-1 font-medium">{label}</p>
+                <p className="text-xs text-ink-500 dark:text-text-muted mt-1 font-medium">{label}</p>
               </div>
             ))}
           </div>
@@ -78,13 +78,13 @@ export default function Home() {
       {/* ── Category pills ────────────────────────────── */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs font-semibold text-ink-500 uppercase tracking-wider mr-1">
+          <span className="text-xs font-semibold text-ink-500 dark:text-text-muted uppercase tracking-wider mr-1">
             Topics:
           </span>
           {CATEGORIES.map(cat => (
             <button
               key={cat}
-              className="px-3 py-1 rounded-full border border-ink-200 text-xs text-ink-600 bg-white hover:border-brand-400 hover:text-brand-600 transition-colors"
+              className="px-3 py-1 rounded-full border border-ink-200 dark:border-white/15 text-xs text-ink-600 dark:text-text-secondary bg-white dark:bg-dark-surface hover:border-brand-400 dark:hover:border-brandDark-border hover:text-brand-600 dark:hover:text-brandDark transition-colors"
             >
               {cat}
             </button>
@@ -95,7 +95,7 @@ export default function Home() {
       {/* ── Featured blogs ────────────────────────────── */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
         <div className="flex items-baseline justify-between mb-6">
-          <h2 className="font-display text-2xl text-ink-900">Featured Posts</h2>
+          <h2 className="font-display text-2xl text-ink-900 dark:text-text-primary">Featured Posts</h2>
           <button className="text-sm text-brand-500 hover:text-brand-700 transition-colors">
             View all →
           </button>
@@ -127,7 +127,7 @@ export default function Home() {
             </p>
             <Link
               to="/signup"
-              className="inline-block px-7 py-3 bg-white text-brand-600 rounded-lg font-semibold text-sm hover:bg-brand-50 transition-colors"
+              className="inline-block px-7 py-3 bg-white dark:bg-dark-overlay text-brand-600 dark:text-brandDark rounded-lg font-semibold text-sm hover:bg-brand-50 dark:hover:bg-white/10 transition-colors"
             >
               Get Started — it's free
             </Link>
@@ -137,7 +137,7 @@ export default function Home() {
 
       {/* ── Recent posts ─────────────────────────────── */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-6 pb-20">
-        <h2 className="font-display text-2xl text-ink-900 mb-6">More to Read</h2>
+        <h2 className="font-display text-2xl text-ink-900 dark:text-text-primary mb-6">More to Read</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {recent.map(post => (
             <BlogCard key={post.id} post={post} />
