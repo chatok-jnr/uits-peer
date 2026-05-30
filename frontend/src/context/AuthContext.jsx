@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 
 const AuthContext = createContext(null)
 
@@ -102,20 +102,23 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(storedAuth.user)
   const [token, setToken] = useState(storedAuth.token)
   const [authReady, setAuthReady] = useState(false)
+  const restoreRequestIdRef = useRef(0)
 
-  const saveAuth = (nextUser, nextToken) => {
+  const saveAuth = useCallback((nextUser, nextToken) => {
     setUser(nextUser)
     setToken(nextToken)
     persistAuth(nextUser, nextToken)
-  }
+  }, [])
 
-  const login = (nextUser = DEFAULT_USER) => {
+  const login = useCallback((nextUser = DEFAULT_USER) => {
     saveAuth(normalizeUser(nextUser), '')
-  }
+  }, [saveAuth])
 
-  const logout = () => {
+  const logout = useCallback(() => {
+    // Invalidate any in-flight restore request so it cannot re-authenticate after logout.
+    restoreRequestIdRef.current += 1
     saveAuth(null, '')
-  }
+  }, [saveAuth])
 
   const updateUser = (fields) => {
     setUser((prev) => {
@@ -153,7 +156,7 @@ export function AuthProvider({ children }) {
     window.location.assign(redirectTarget)
   }
 
-  const completeOAuthRedirect = async (jwtToken) => {
+  const completeOAuthRedirect = useCallback(async (jwtToken) => {
     const trimmedToken = jwtToken?.trim()
 
     if (!trimmedToken) {
@@ -175,10 +178,27 @@ export function AuthProvider({ children }) {
     const nextUser = normalizeUser(userResponse)
     saveAuth(nextUser, trimmedToken)
     return nextUser
-  }
+  }, [saveAuth])
+
+  const logoutFromServer = useCallback(async () => {
+    try {
+      await fetch(`${API_BASE_URL}/api/auth/logout`, {
+        method: 'POST',
+        credentials: 'include',
+      })
+    } catch {
+      // Ignore network/backend logout failures and still clear local auth state.
+    }
+  }, [])
+
+  const logoutSafely = useCallback(async () => {
+    await logoutFromServer()
+    logout()
+  }, [logout, logoutFromServer])
 
   useEffect(() => {
     let cancelled = false
+    const requestId = restoreRequestIdRef.current
 
     const restoreSession = async () => {
       if (!token || user) {
@@ -191,7 +211,9 @@ export function AuthProvider({ children }) {
       } catch {
         logout()
       } finally {
-        if (!cancelled) setAuthReady(true)
+        if (!cancelled && requestId === restoreRequestIdRef.current) {
+          setAuthReady(true)
+        }
       }
     }
 
@@ -200,7 +222,7 @@ export function AuthProvider({ children }) {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [completeOAuthRedirect, logout, token, user])
 
   return (
     <AuthContext.Provider
@@ -208,7 +230,7 @@ export function AuthProvider({ children }) {
         user,
         token,
         login,
-        logout,
+        logout: logoutSafely,
         isAuth: !!user,
         authReady,
         updateUser,
